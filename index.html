@@ -73,6 +73,7 @@ html.js .fit.fitwrap em::after{content:" "}
 .meta dt{font-family:var(--fd);font-size:var(--h5);font-weight:600;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--dim);margin-bottom:6px}
 .meta dd{margin:0;font-size:var(--meta)}
 .cover{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin-top:48px;background:var(--bg2)}
+.cover.anim{position:relative}.cover.anim .ovl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .block{display:grid;grid-template-columns:260px 1fr;gap:48px;padding:56px 0;border-top:1px solid var(--line)}
 .block h3{font-size:var(--h3);line-height:var(--lh-head)}
 .block .k{color:var(--dim);font-size:var(--h5);font-family:var(--fd);font-weight:600;letter-spacing:var(--ls-label);margin-bottom:10px}
@@ -250,7 +251,7 @@ html body .hero{padding-top:56px}
         <div class="sec-head"><h2>Selected work</h2><span>5 projects · 310 pages</span></div>
         <div class="plist">
       <a class="pcard" href="#kombine">
-        <div class="thumb wide"><img src="img/kmb_cover.jpg?v=1" width="1920" height="1173" alt="Kombine brand book — cover" loading="lazy" decoding="async"></div>
+        <div class="thumb wide"><img src="img/kmb_cover_base.jpg?v=1" width="1920" height="1173" alt="Kombine brand book — cover" loading="lazy" decoding="async"><img class="ovl" src="img/kmb_lines.svg?v=1" width="1920" height="1173" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
         <div class="body">
           <div>
             <div class="num">01 / Brand identity · Product IT</div>
@@ -317,7 +318,7 @@ html body .hero{padding-top:56px}
         <h2>Kombine: a plus sign that holds a product team together</h2>
         <p class="lead">Kombine is a product IT company that builds cloud software (SaaS) for the gaming industry and provides B2B infrastructure services. The 58-page brand book covers the logo, colour, graphics and type, then shows the system at work on merch, signage, social media, presentations and documents.</p>
         <dl class="meta"><div><dt>Client</dt><dd>Kombine — product IT company</dd></div><div><dt>Role</dt><dd>Brand designer: identity and brand book</dd></div><div><dt>Scope</dt><dd>Logo system, colour, pattern, type, merch, signage, SMM, slides, documents</dd></div><div><dt>Tools</dt><dd>Figma</dd></div><div><dt>Pages</dt><dd>58</dd></div></dl>
-        <div class="cover"><img src="img/kmb_cover.jpg?v=1" width="1920" height="1173" alt="Kombine brand book — cover" loading="lazy" decoding="async"></div>
+        <div class="cover anim"><img src="img/kmb_cover_base.jpg?v=1" width="1920" height="1173" alt="Kombine brand book — cover" loading="lazy" decoding="async"><img class="ovl" src="img/kmb_lines.svg?v=1" width="1920" height="1173" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
       </section>
       <section class="block">
         <div><div class="k">01</div><h3>Challenge</h3></div>
