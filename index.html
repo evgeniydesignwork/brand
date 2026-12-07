@@ -404,8 +404,11 @@ html,body{overflow-x:clip}
     var v=views[h]?h:'home';
     document.querySelectorAll('[data-view]').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-view')===v)});
     if(h==='work'||h==='contact'||h==='top'){var w=document.getElementById(h);if(w){w.scrollIntoView();return}}
-    window.scrollTo(0,0);
+    var de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';
+    function top(){window.scrollTo(0,0);de.scrollTop=0;document.body.scrollTop=0}
+    top();requestAnimationFrame(function(){top();setTimeout(function(){top();de.style.scrollBehavior=sb},60)});
   }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
   window.addEventListener('hashchange',show);
   show();
 })();
