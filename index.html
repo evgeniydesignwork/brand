@@ -214,12 +214,6 @@ html,body{overflow-x:clip}
 html body .hero{padding-top:56px}
 @media (max-width:860px){html body .hero{padding-top:40px}}
 
-/* unified project card size (3:2 cover, as Graphic) */
-.pcard .thumb,.pcard .thumb.wide{aspect-ratio:3/2}
-
-/* equal card heights within the list (2-column layout) */
-@media (min-width:861px){.plist{grid-auto-rows:1fr}.pcard .thumb{width:100%;height:100%}}
-
 /* inline animated cover layers (always running) */
 .pcard .thumb svg.ovl,.cover.anim svg.ovl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 .pcard .thumb svg.ovl{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
