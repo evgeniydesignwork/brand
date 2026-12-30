@@ -224,7 +224,7 @@ html body .hero{padding-top:56px}
 .pcard .thumb svg.ovl{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .pcard:hover .thumb svg.ovl{transform:scale(1.03)}
 .pcard .thumb .obmG{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s,transform .6s cubic-bezier(.2,.7,.2,1)}.pcard .thumb .obmG.on{opacity:1}.pcard:hover .thumb .obmG{transform:scale(1.03)}
-.exmL .e{animation:exm-e 4.8s linear infinite}.exmL .x{animation:exm-x 4.8s linear infinite}.exmL .dr{animation:exm-dr 4.8s linear infinite}.exmL .o{animation:exm-o 4.8s linear infinite}.exmL .all{animation:exm-all 4.8s linear infinite}.exmL .dr{stroke-dasharray:100 200}@keyframes exm-e{0%,3.33%{opacity:0;transform:translateY(16px);animation-timing-function:cubic-bezier(.2,.7,.2,1)}15%,100%{opacity:1;transform:none}}@keyframes exm-x{0%,11.67%{opacity:0;transform:translateY(16px);animation-timing-function:cubic-bezier(.2,.7,.2,1)}23.33%,100%{opacity:1;transform:none}}@keyframes exm-o{0%,45%{opacity:0;transform:translateY(16px);animation-timing-function:cubic-bezier(.2,.7,.2,1)}56.67%,100%{opacity:1;transform:none}}@keyframes exm-dr{0%,20.56%{stroke-dashoffset:101;animation-timing-function:cubic-bezier(.45,.05,.4,1)}47.78%,100%{stroke-dashoffset:0}}@keyframes exm-all{0%,90.28%{opacity:1;animation-timing-function:ease-in}98.61%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.exmL *{animation:none!important}}
+.exmL .dr{stroke-dasharray:100 200}.exmL.wait .e,.exmL.wait .x,.exmL.wait .o{opacity:0}.exmL.wait .dr{stroke-dashoffset:101}.exmL.run .e{animation:exm-in 1.3s cubic-bezier(.4,0,.2,1) 0.2s both}.exmL.run .x{animation:exm-in 1.3s cubic-bezier(.4,0,.2,1) 0.85s both}.exmL.run .o{animation:exm-in 1.4s cubic-bezier(.4,0,.2,1) 3.7s both}.exmL.run .dr{animation:exm-dr 2.6s cubic-bezier(.45,.05,.4,1) 1.6s both}@keyframes exm-in{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}@keyframes exm-dr{0%{stroke-dashoffset:101}100%{stroke-dashoffset:0}}
 .dfnL .p1{animation:dfn-o1 3s linear infinite,dfn-c1 3s linear infinite}.dfnL .p2{animation:dfn-o2 3s linear infinite,dfn-c2 3s linear infinite}.dfnL .p3{animation:dfn-o3 3s linear infinite,dfn-c3 3s linear infinite}.dfnL .w{animation:dfn-o4 3s linear infinite,dfn-c4 3s linear infinite}@keyframes dfn-o1{0%,4.333%{opacity:0}5%,100%{opacity:1}}@keyframes dfn-c1{0%,5%{clip-path:inset(-1px -1px 117.8px -1px);animation-timing-function:cubic-bezier(0,0,.58,1)}24%,100%{clip-path:inset(-1px -1px -1px -1px)}}@keyframes dfn-o2{0%,4.333%{opacity:0}5%,100%{opacity:1}}@keyframes dfn-c2{0%,5%{clip-path:inset(-1px 97px -1px -1px);animation-timing-function:cubic-bezier(0,0,.58,1)}20.667%,100%{clip-path:inset(-1px -1px -1px -1px)}}@keyframes dfn-o3{0%,16.667%{opacity:0}17.333%,100%{opacity:1}}@keyframes dfn-c3{0%,17.333%{clip-path:inset(-1px 94.6px -1px -1px);animation-timing-function:cubic-bezier(0,0,.58,1)}32.667%,100%{clip-path:inset(-1px -1px -1px -1px)}}@keyframes dfn-o4{0%,28.667%{opacity:0}29.333%,100%{opacity:1}}@keyframes dfn-c4{0%,29.333%{clip-path:inset(-1px 521.4px -1px -1px);animation-timing-function:cubic-bezier(0,0,.58,1)}55%,100%{clip-path:inset(-1px -10.1px -1px -1px)}}@media (prefers-reduced-motion:reduce){.dfnL .p1,.dfnL .p2,.dfnL .p3,.dfnL .w{animation:none}}
 .kmbL rect{vector-effect:none;fill:rgb(99,115,146);animation:kmb-blink 4s ease-in-out infinite}@keyframes kmb-blink{0%,100%{opacity:1}50%{opacity:var(--lo)}}
 .bbP .drift{animation:bb-drift 60s linear infinite}@keyframes bb-drift{from{transform:translateX(0)}to{transform:translateX(2044.975px)}}.bbP .band{transform-box:view-box;animation:bb-band 6s cubic-bezier(.45,0,.35,1) infinite}@keyframes bb-band{0%,8%{transform:translateX(0)}80%,100%{transform:translateX(3000px)}}
@@ -613,6 +613,17 @@ html body .hero{padding-top:56px}
     draw();c.classList.add('on');ready=true;go()};
   c.addEventListener('webglcontextlost',function(e){e.preventDefault();ready=false;c.classList.remove('on')});
   new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!im.src)im.src=c.dataset.src;go()},{rootMargin:'150px'}).observe(c);
+})();
+</script>
+<script>
+/* EXMO card: the logo is written once and stays; it plays again only after the card has left the screen */
+(function(){
+  var l=document.querySelector('.exmL'); if(!l||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  l.classList.add('wait');
+  new IntersectionObserver(function(e){var r=e[e.length-1];
+    if(r.intersectionRatio>=.4){l.classList.remove('wait');l.classList.add('run')}
+    else if(!r.isIntersecting){l.classList.remove('run');l.classList.add('wait')}
+  },{threshold:[0,.4]}).observe(l.parentNode);
 })();
 </script>
 </body>
