@@ -18,7 +18,6 @@
 <meta property="og:url" content="https://evgeniydesignwork.github.io/brand/">
 <meta property="og:image" content="https://evgeniydesignwork.github.io/brand/img/bb_cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="https://evgeniydesignwork.github.io/portfolio/fonts/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* One variable font with weight + optical size axes: large headings automatically get Inter Display shapes */
 @font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:swap;src:url("fonts/InterVariable.woff2") format("woff2-variations"),url("fonts/InterVariable.woff2") format("woff2")}
@@ -183,8 +182,7 @@ body>:not(#bgfx):not(.lb){position:relative;z-index:1}
 .btn:not(.primary):hover,.casebar .back:hover,.nextcase:hover,.pcard:hover,.tile:hover,.facts div:hover,.lb button:hover,.lb .x:hover{border-color:rgba(255,59,13,.75);box-shadow:0 0 26px -4px rgba(255,59,13,.45)}
 .btn:not(.primary):hover,.casebar .back:hover{color:#fff}
 /* "Evgeniy" — same face and size as on the hub page */
-@font-face{font-family:"Inter Display";font-weight:700;font-display:swap;src:url(https://evgeniydesignwork.github.io/portfolio/fonts/InterDisplay-Bold.woff2) format("woff2")}
-.nav-right .brand{font-family:"Inter Display","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.nav-right .brand{font-family:var(--fd);font-weight:700;font-size:18px;letter-spacing:-.01em}
 /* grey part of big headlines: soft red pulse every few seconds */
 h1.fit span,h2.fit span{animation:accentPulse 5.5s ease-in-out infinite}
 @keyframes accentPulse{
@@ -220,6 +218,8 @@ html body .hero{padding-top:56px}
 .dfnL .p1{animation:dfn-o1 3s linear infinite,dfn-c1 3s linear infinite}.dfnL .p2{animation:dfn-o2 3s linear infinite,dfn-c2 3s linear infinite}.dfnL .p3{animation:dfn-o3 3s linear infinite,dfn-c3 3s linear infinite}.dfnL .w{animation:dfn-o4 3s linear infinite,dfn-c4 3s linear infinite}@keyframes dfn-o1{0%,4.333%{opacity:0}5%,100%{opacity:1}}@keyframes dfn-c1{0%,5%{clip-path:inset(-1px -1px 117.8px -1px);animation-timing-function:cubic-bezier(0,0,.58,1)}24%,100%{clip-path:inset(-1px -1px -1px -1px)}}@keyframes dfn-o2{0%,4.333%{opacity:0}5%,100%{opacity:1}}@keyframes dfn-c2{0%,5%{clip-path:inset(-1px 97px -1px -1px);animation-timing-function:cubic-bezier(0,0,.58,1)}20.667%,100%{clip-path:inset(-1px -1px -1px -1px)}}@keyframes dfn-o3{0%,16.667%{opacity:0}17.333%,100%{opacity:1}}@keyframes dfn-c3{0%,17.333%{clip-path:inset(-1px 94.6px -1px -1px);animation-timing-function:cubic-bezier(0,0,.58,1)}32.667%,100%{clip-path:inset(-1px -1px -1px -1px)}}@keyframes dfn-o4{0%,28.667%{opacity:0}29.333%,100%{opacity:1}}@keyframes dfn-c4{0%,29.333%{clip-path:inset(-1px 521.4px -1px -1px);animation-timing-function:cubic-bezier(0,0,.58,1)}55%,100%{clip-path:inset(-1px -10.1px -1px -1px)}}@media (prefers-reduced-motion:reduce){.dfnL .p1,.dfnL .p2,.dfnL .p3,.dfnL .w{animation:none}}
 .kmbL rect{vector-effect:none;fill:rgb(99,115,146);animation:kmb-blink 4s ease-in-out infinite}@keyframes kmb-blink{0%,100%{opacity:1}50%{opacity:var(--lo)}}
 .bbP .drift{animation:bb-drift 60s linear infinite}@keyframes bb-drift{from{transform:translateX(0)}to{transform:translateX(2044.975px)}}.bbP .band{transform-box:view-box;animation:bb-band 6s cubic-bezier(.45,0,.35,1) infinite}@keyframes bb-band{0%,8%{transform:translateX(0)}80%,100%{transform:translateX(3000px)}}
+/* Inter Display: the display cut (optical size 32) of the variable font for every heading-font element, like on the hub */
+h1,h2,h3,h4,h5,.brand,.eyebrow,.facts b,.sec-head span,.pcard .num,.meta dt,.block .k,.block li b,.casebar,.nextcase span,.nextcase b{font-variation-settings:"opsz" 32}
 </style>
 <script>document.documentElement.className+=" js"</script>
 </head>
